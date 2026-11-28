@@ -7,7 +7,7 @@ category: Classes
 api: true
 namespace: errors
 kind: Class
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 hasConstructor: true
 ---
 
@@ -44,9 +44,7 @@ Create an internal error-layer controller.
 
 #### Overrides
 
-```ts
-InternalLayerController<ErrorScreenRendererContext>.constructor
-```
+`InternalLayerController<ErrorScreenRendererContext>.constructor`
 
 ## Methods
 
@@ -70,6 +68,4 @@ Set a custom renderer for the internal layer.
 
 #### Inherited from
 
-```ts
-InternalLayerController.draw
-```
+`InternalLayerController.draw`

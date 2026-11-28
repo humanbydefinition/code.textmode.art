@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@codesandbox/sandpack-themes": "^2.0.21",
+    "@textmode/docs": "^0.4.3",
     "@types/node": "^26.6.6",
     "markdown-it-container": "^4.0.0",
     "mermaid": "^11.17.2",

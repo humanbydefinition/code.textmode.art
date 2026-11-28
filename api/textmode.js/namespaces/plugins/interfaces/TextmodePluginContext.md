@@ -7,7 +7,7 @@ category: Interfaces
 api: true
 namespace: plugins
 kind: Interface
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 isInterface: true
 ---
 
@@ -26,7 +26,8 @@ Host facilities available while installing a plugin.
 defineExtension<TTarget>(
    target, 
    propertyName, 
-   descriptor): () => void;
+   descriptor
+): () => void;
 ```
 
 Define one plugin-owned method or accessor on runtime objects.
@@ -35,7 +36,7 @@ Define one plugin-owned method or accessor on runtime objects.
 
 | Type Parameter |
 | ------ |
-| `TTarget` *extends* [`TextmodeExtensionTarget`](../type-aliases/TextmodeExtensionTarget.md) |
+| <a id="type-parameter-ttarget"></a> `TTarget` *extends* [`TextmodeExtensionTarget`](../type-aliases/TextmodeExtensionTarget.md) |
 
 #### Parameters
 
@@ -75,7 +76,7 @@ Callbacks run in plugin installation order and then registration order.
 
 | Type Parameter |
 | ------ |
-| `K` *extends* keyof [`TextmodePluginHookMap`](TextmodePluginHookMap.md) |
+| <a id="type-parameter-k"></a> `K` *extends* keyof [`TextmodePluginHookMap`](TextmodePluginHookMap.md) |
 
 #### Parameters
 

@@ -6,7 +6,7 @@ description: A deterministic pseudo-random number generator for textmode sketche
 category: Classes
 api: true
 kind: Class
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 hasConstructor: true
 ---
 
@@ -34,7 +34,7 @@ Create a deterministic random generator.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `seed` | `string` \| `number` | Seed used to initialize the generator. When omitted, a non-deterministic seed is chosen. |
+| `seed?` | `string` \| `number` | Seed used to initialize the generator. When omitted, a non-deterministic seed is chosen. |
 
 #### Returns
 
@@ -135,7 +135,7 @@ Return a random element from an array.
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="type-parameter-t"></a> `T` |
 
 ##### Parameters
 
@@ -174,8 +174,8 @@ is deterministic for a seed and shares state with [random](#random).
 
 | Parameter | Type | Default value | Description |
 | ------ | ------ | ------ | ------ |
-| `mean` | `number` | `0` | Center of the distribution. Defaults to 0. |
-| `sd` | `number` | `1` | Standard deviation. Defaults to 1. |
+| `mean?` | `number` | `0` | Center of the distribution. Defaults to 0. |
+| `sd?` | `number` | `1` | Standard deviation. Defaults to 1. |
 
 #### Returns
 

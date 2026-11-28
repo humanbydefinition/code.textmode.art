@@ -6,7 +6,7 @@ description: Options when creating a Textmodifier instance via textmode.create.
 category: Type Aliases
 api: true
 kind: TypeAlias
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 ---
 
 [textmode.js](../index.md) / TextmodeOptions
@@ -25,7 +25,7 @@ Options when creating a [Textmodifier](../classes/Textmodifier.md) instance via 
 ### canvas?
 
 ```ts
-optional canvas?: HTMLCanvasElement;
+canvas?: HTMLCanvasElement;
 ```
 
 Existing [HTMLCanvasElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement)
@@ -37,7 +37,7 @@ to use instead of letting `textmode.js` create a canvas.
 ### fontSize?
 
 ```ts
-optional fontSize?: number;
+fontSize?: number;
 ```
 
 The font size to use for text rendering. Defaults to 16.
@@ -48,7 +48,7 @@ The font size to use for text rendering. Defaults to 16.
 ### fontSource?
 
 ```ts
-optional fontSource?: string;
+fontSource?: string;
 ```
 
 URL or path to a custom font file *(.otf, .ttf, or .woff)*.
@@ -59,7 +59,7 @@ URL or path to a custom font file *(.otf, .ttf, or .woff)*.
 ### frameRate?
 
 ```ts
-optional frameRate?: number;
+frameRate?: number;
 ```
 
 Maximum frames per second for auto rendering. Defaults to 60.
@@ -70,7 +70,7 @@ Maximum frames per second for auto rendering. Defaults to 60.
 ### gl?
 
 ```ts
-optional gl?: WebGL2RenderingContext;
+gl?: WebGL2RenderingContext;
 ```
 
 Use an external WebGL2 context instead of creating a new one.
@@ -83,7 +83,7 @@ that share the same canvas.
 ### height?
 
 ```ts
-optional height?: number;
+height?: number;
 ```
 
 The height of the canvas when creating a new canvas. Defaults to 600.
@@ -94,7 +94,7 @@ The height of the canvas when creating a new canvas. Defaults to 600.
 ### loadingScreen?
 
 ```ts
-optional loadingScreen?: LoadingScreenOptions;
+loadingScreen?: LoadingScreenOptions;
 ```
 
 Configure the built-in loading screen experience.
@@ -105,7 +105,7 @@ Configure the built-in loading screen experience.
 ### pixelDensity?
 
 ```ts
-optional pixelDensity?: number;
+pixelDensity?: number;
 ```
 
 Pixel density multiplier for HiDPI/Retina displays. Defaults to `1`.
@@ -122,7 +122,7 @@ Has no effect when using an externally-supplied `gl` or `canvas`.
 ### plugins?
 
 ```ts
-optional plugins?: TextmodePlugin[];
+plugins?: TextmodePlugin[];
 ```
 
 List of plugins to install when the Textmodifier instance is created.
@@ -133,7 +133,7 @@ List of plugins to install when the Textmodifier instance is created.
 ### seed?
 
 ```ts
-optional seed?: string | number;
+seed?: string | number;
 ```
 
 Seed used by the instance-scoped random generator.
@@ -146,7 +146,7 @@ Set this when a sketch should produce the same random sequence each time it runs
 ### width?
 
 ```ts
-optional width?: number;
+width?: number;
 ```
 
 The width of the canvas when creating a new canvas. Defaults to 800.

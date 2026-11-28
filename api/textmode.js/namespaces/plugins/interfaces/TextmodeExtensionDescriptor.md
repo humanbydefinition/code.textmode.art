@@ -7,7 +7,7 @@ category: Interfaces
 api: true
 namespace: plugins
 kind: Interface
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 isInterface: true
 ---
 
@@ -22,7 +22,7 @@ Descriptor for a plugin-provided method or accessor.
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TInstance` *extends* `object` | `object` |
+| <a id="type-parameter-tinstance"></a> `TInstance` *extends* `object` | `object` |
 
 ## Properties
 
