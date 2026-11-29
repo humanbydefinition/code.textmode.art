@@ -17,7 +17,8 @@
   },
   "devDependencies": {
     "@codesandbox/sandpack-themes": "^2.0.21",
-    "@types/node": "^26.6.5",
+    "@textmode/docs": "^0.4.3",
+    "@types/node": "^26.6.6",
     "markdown-it-container": "^4.0.0",
     "mermaid": "^11.17.2",
     "sandpack-vue3": "^3.1.12",
@@ -42,7 +43,7 @@
     "api:update": "node scripts/update-api-docs.mjs"
   },
   "dependencies": {
-    "@iconify/vue": "^5.0.4",
+    "@iconify/vue": "^5.0.5",
     "lz-string": "^1.5.0",
     "vitepress-plugin-blog": "^0.2.0",
     "vitepress-plugin-codeblocks-fold": "^1.2.35",

@@ -7,7 +7,7 @@ category: Type Aliases
 api: true
 namespace: plugins
 kind: TypeAlias
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 ---
 
 [textmode.js](../../../index.md) / [plugins](../index.md) / TextmodeExtensionInstance
@@ -24,5 +24,5 @@ Instance type associated with an extension target.
 
 | Type Parameter |
 | ------ |
-| `T` *extends* [`TextmodeExtensionTarget`](TextmodeExtensionTarget.md) |
+| <a id="type-parameter-t"></a> `T` *extends* [`TextmodeExtensionTarget`](TextmodeExtensionTarget.md) |
 

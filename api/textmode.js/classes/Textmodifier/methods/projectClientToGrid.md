@@ -7,7 +7,7 @@ category: Methods
 api: true
 owner: Textmodifier
 kind: Method
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 ---
 
 [textmode.js](../../../index.md) / [Textmodifier](../../Textmodifier.md) / projectClientToGrid
@@ -18,7 +18,8 @@ lastModified: 2026-08-24
 projectClientToGrid(
    clientX, 
    clientY, 
-   target?): GridPosition;
+   target?
+): GridPosition;
 ```
 
 Project CSS viewport/client coordinates into a textmode grid.

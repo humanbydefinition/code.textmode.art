@@ -8,7 +8,7 @@ api: true
 owner: TextmodeLayer
 namespace: layering
 kind: Method
-lastModified: 2026-10-31
+lastModified: 2026-11-28
 ---
 
 [textmode.js](../../../../../index.md) / [layering](../../../index.md) / [TextmodeLayer](../../TextmodeLayer.md) / loadFont
@@ -35,69 +35,5 @@ The new active TextmodeFont.
 
 ## Example
 
-```javascript
-const t = textmode.create({
-	width: window.innerWidth,
-	height: window.innerHeight,
-	fontSize: 16,
-});
-
-const detailedLayer = t.layers.add({ blendMode: t.BLEND_SCREEN });
-const labelLayer = t.layers.add();
-
-function drawText(text, x, y, rgb = [255, 255, 255]) {
-	t.push();
-	t.printAlign('left', 'top');
-	t.charColor(rgb[0], rgb[1], rgb[2]);
-	t.print(text, x, y);
-	t.pop();
-}
-
-t.setup(async () => {
-	await detailedLayer.loadFont('../../primitives/FROGBLOCK-V2.1.ttf');
-});
-
-t.draw(() => {
-	t.background(6, 10, 22);
-
-	t.push();
-	t.translate(0, 0);
-	t.charColor(40, 50, 80);
-	t.char('#');
-	t.rect(14, 8);
-	t.pop();
-});
-
-detailedLayer.draw(() => {
-	t.clear();
-
-	t.push();
-	t.translate(0, 0);
-	t.charColor(255, 225, 140, 180);
-	t.char('0'); // A distinctive glyph in Frogblock
-	t.rect(8, 4);
-	t.pop();
-});
-
-labelLayer.draw(() => {
-	t.clear();
-	const left = -Math.floor(t.grid.cols / 2);
-	const top = -Math.floor(t.grid.rows / 2);
-	let y = top + 3;
-	const x = left + 3;
-
-	drawText('TEXTMODELAYER.LOADFONT', x, y++, [100, 255, 140]);
-	drawText('------------------------------------', x, y++, [80, 100, 150]);
-	drawText('CONCEPT: LOAD FONT PER LAYER', x, y++, [100, 220, 255]);
-	drawText('Base keeps the default font.', x, y++, [140, 160, 190]);
-	drawText('Overlay loads Frogblock.', x, y++, [140, 160, 190]);
-	drawText('------------------------------------', x, y++, [80, 100, 150]);
-	drawText('BASE: URSA DEFAULT', x, y++, [140, 180, 255]);
-	drawText('LAYER: FROGBLOCK', x, y++, [255, 225, 140]);
-});
-
-t.windowResized(() => {
-	t.resizeCanvas(window.innerWidth, window.innerHeight);
-});
-```
+<TextmodeApiSandbox profile="textmode.js" language="javascript" title="loadFont" encoded-code="Y29uc3QgRk9OVF9VUkwgPSAnaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doL2h1bWFuYnlkZWZpbml0aW9uL3RleHRtb2RlLmpzQG1haW4vZXhhbXBsZXMvYXNzZXRzL0Jlc2NpaS1Nb25vLnR0Zic7CmNvbnN0IHNpemUgPSB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNjsKY29uc3QgdCA9IHRleHRtb2RlLmNyZWF0ZSh7IHdpZHRoOiB3aW5kb3cuaW5uZXJXaWR0aCwgaGVpZ2h0OiB3aW5kb3cuaW5uZXJIZWlnaHQsIGZvbnRTaXplOiBzaXplIH0pOwoKY29uc3QgYWNjZW50TGF5ZXIgPSB0LmxheWVycy5hZGQoeyBmb250U2l6ZTogc2l6ZSB9KTsKY29uc3QgbGFiZWxMYXllciA9IHQubGF5ZXJzLmFkZCh7IGZvbnRTaXplOiBzaXplIH0pOwoKY29uc3QgU1BFQ0lNRU4gPSAnQWFCYkNjIDAxMjMgVEVYVE1PREUnOwpjb25zdCBDQVJFVF9DT0xPUiA9IFsyNTUsIDI0MCwgMTYwXTsKbGV0IHN0YXR1cyA9ICdMT0FESU5HJzsKdC5zZXR1cChhc3luYyAoKSA9PiB7Cgl0cnkgewoJCS8vIE9ubHkgdGhpcyBsYXllciBzd2FwcyBpdHMgZ2x5cGggYXRsYXM7IHRoZSBiYXNlIGxheWVyIGtlZXBzIFVyc2EuCgkJYXdhaXQgYWNjZW50TGF5ZXIubG9hZEZvbnQoRk9OVF9VUkwpOwoJCWFjY2VudExheWVyLmZvbnRTaXplKHNpemUpOwoJCXN0YXR1cyA9ICdCRVNDSUkgUkVBRFknOwoJfSBjYXRjaCB7CgkJc3RhdHVzID0gJ0xPQUQgRkFJTEVEJzsKCX0KfSk7CgpmdW5jdGlvbiBkcmF3U3BlY2ltZW4oeSwgY29sb3IpIHsKCWNvbnN0IHN0YXJ0ID0gLU1hdGguZmxvb3IoU1BFQ0lNRU4ubGVuZ3RoIC8gMik7Cgljb25zdCBjYXJldCA9IE1hdGguZmxvb3IodC5mcmFtZUNvdW50ICogMC4xNSkgJSBTUEVDSU1FTi5sZW5ndGg7Cglmb3IgKGxldCBpbmRleCA9IDA7IGluZGV4IDwgU1BFQ0lNRU4ubGVuZ3RoOyBpbmRleCsrKSB7CgkJY29uc3QgZ2x5cGhDb2xvciA9IGluZGV4ID09PSBjYXJldCA_IENBUkVUX0NPTE9SIDogY29sb3I7CgkJdC5jaGFyQ29sb3IoZ2x5cGhDb2xvclswXSwgZ2x5cGhDb2xvclsxXSwgZ2x5cGhDb2xvclsyXSk7CgkJdC5wcmludChTUEVDSU1FTltpbmRleF0sIHN0YXJ0ICsgaW5kZXgsIHkpOwoJfQoJLy8gQSBjYXJldCBtYXJrcyB0aGUgc2FtZSBnbHlwaCBpbmRleCBpbiBib3RoIGF0bGFzZXMuCgl0LmNoYXJDb2xvcihDQVJFVF9DT0xPUlswXSwgQ0FSRVRfQ09MT1JbMV0sIENBUkVUX0NPTE9SWzJdKTsKCXQucHJpbnQoJ14nLCBzdGFydCArIGNhcmV0LCB5ICsgMSk7Cn0KCnQuZHJhdygoKSA9PiB7Cgl0LmJhY2tncm91bmQoNiwgMTAsIDIyKTsKCWNvbnN0IHJ1bGVMZW5ndGggPSBNYXRoLm1heCgxNiwgdC5ncmlkLmNvbHMgLSAxMCk7Cgl0LmNoYXJDb2xvcigxMjAsIDIxMCwgMjU1KTsKCXQucHJpbnQoJ0RFRkFVTFQgQVRMQVMnLCAtNiwgLTYpOwoJZHJhd1NwZWNpbWVuKC00LCBbMTIwLCAyMTAsIDI1NV0pOwoJdC5jaGFyQ29sb3IoNDUsIDYwLCA5MCk7Cgl0LnByaW50KCctJy5yZXBlYXQocnVsZUxlbmd0aCksIC1NYXRoLmZsb29yKHJ1bGVMZW5ndGggLyAyKSwgMCk7Cn0pOwoKYWNjZW50TGF5ZXIuZHJhdygoKSA9PiB7Cgl0LmNsZWFyKCk7CglpZiAoc3RhdHVzICE9PSAnQkVTQ0lJIFJFQURZJykgcmV0dXJuOwoJdC5jaGFyQ29sb3IoMjU1LCAxNzAsIDExMCk7Cgl0LnByaW50KCdCRVNDSUkgQVRMQVMnLCAtNiwgMik7CglkcmF3U3BlY2ltZW4oNCwgWzI1NSwgMTgwLCAxMjBdKTsKfSk7CgpmdW5jdGlvbiBkcmF3TGFiZWwocm93cykgewoJY29uc3QgW2xlZnQsIHRvcF0gPSBbLU1hdGguZmxvb3IoKGxhYmVsTGF5ZXIuZ3JpZC5jb2xzIC0gMSkgLyAyKSwgLU1hdGguZmxvb3IobGFiZWxMYXllci5ncmlkLnJvd3MgLyAyKV07Cgljb25zdCB3aWR0aCA9IE1hdGgubWF4KC4uLnJvd3MubWFwKChbdGV4dF0pID0-IFsuLi50ZXh0XS5sZW5ndGgpKSArIDI7Cgl0LnByaW50QWxpZ24oJ2xlZnQnLCAndG9wJyk7Cgl0LnB1c2goKTsKCXQudHJhbnNsYXRlKGxlZnQgKyAyICsgKHdpZHRoIC0gMSkgLyAyLCB0b3AgKyAyICsgKHJvd3MubGVuZ3RoICsgMSkgLyAyKTsKCXQuY2VsbENvbG9yKDYsIDEwLCAyMik7Cgl0LnJlY3Qod2lkdGgsIHJvd3MubGVuZ3RoICsgMik7Cgl0LnJlc2V0TWF0cml4KCk7Cglyb3dzLmZvckVhY2goKFt0ZXh0LCBjb2xvcl0sIHJvd0luZGV4KSA9PiB7CgkJdC5jaGFyQ29sb3IoY29sb3JbMF0sIGNvbG9yWzFdLCBjb2xvclsyXSk7CgkJdC5wcmludCh0ZXh0LCBsZWZ0ICsgMywgdG9wICsgMyArIHJvd0luZGV4KTsKCX0pOwoJdC5wb3AoKTsKfQoKbGFiZWxMYXllci5kcmF3KCgpID0-IHsKCXQuY2xlYXIoKTsKCWNvbnN0IGdseXBoQ291bnQgPSBzdGF0dXMgPT09ICdCRVNDSUkgUkVBRFknID8gTWF0aC5taW4oOTk5OSwgYWNjZW50TGF5ZXIuZm9udC5jaGFyYWN0ZXJzLmxlbmd0aCkgOiAwOwoJZHJhd0xhYmVsKFsKCQlbJ1RFWFRNT0RFTEFZRVIuTE9BREZPTlQnLCBbMTIwLCAyNDAsIDE4MF1dLAoJCVsnLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJywgWzcwLCAxMDAsIDE0MF1dLAoJCVsnQ09OQ0VQVDogRk9OVCBQRVIgTEFZRVInLCBbMTQwLCAyMTAsIDI1NV1dLAoJCVsnQmFzZSBrZWVwcyB0aGUgZGVmYXVsdCBVcnNhIGF0bGFzLicsIFsxNDAsIDE2MCwgMTkwXV0sCgkJWydBY2NlbnQgbGF5ZXIgbG9hZHMgYSB3ZWIgZm9udC4nLCBbMTQwLCAxNjAsIDE5MF1dLAoJCVtgU1RBVFVTOiAke3N0YXR1c31gLCBbMTQwLCAyNTUsIDIwMF1dLAoJCVtgR0xZUEhTOiAke2dseXBoQ291bnR9YCwgWzE0MCwgMjU1LCAyMDBdXSwKCV0pOwp9KTsKdC53aW5kb3dSZXNpemVkKCgpID0-IHsKCXQucmVzaXplQ2FudmFzKHdpbmRvdy5pbm5lcldpZHRoLCB3aW5kb3cuaW5uZXJIZWlnaHQpOwoJY29uc3QgbmV4dFNpemUgPSB3aW5kb3cuaW5uZXJXaWR0aCA8IDcwMCA_IDggOiAxNjsKCXQuZm9udFNpemUobmV4dFNpemUpOwoJZm9yIChjb25zdCBsYXllciBvZiB0LmxheWVycy5hbGwpIGxheWVyLmZvbnRTaXplKG5leHRTaXplKTsKfSk7" />
 

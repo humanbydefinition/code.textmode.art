@@ -7,7 +7,7 @@ category: Classes
 api: true
 namespace: layering
 kind: Class
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 hasConstructor: false
 ---
 
@@ -85,6 +85,7 @@ Read the layer's texture, dimensions, and intermediate framebuffers.
 | Accessor | Description |
 | ------ | ------ |
 | [asciiFramebuffer](TextmodeLayer/accessors/asciiFramebuffer.md) | Framebuffer containing this layer's rendered textmode output. |
+| [background](TextmodeLayer/accessors/background.md) | The last background explicitly set while drawing this layer, or null after clear() or before a background has been set. This does not report inherited renderer state or the composited canvas background. |
 | [drawFramebuffer](TextmodeLayer/accessors/drawFramebuffer.md) | Draw framebuffer for this layer. |
 | [font](TextmodeLayer/accessors/font.md) | Font or tileset used by this layer. |
 | [grid](TextmodeLayer/accessors/grid.md) | Grid associated with this layer. |
