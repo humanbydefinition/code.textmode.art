@@ -7,7 +7,7 @@ category: Methods
 api: true
 owner: Textmodifier
 kind: Method
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 ---
 
 [textmode.js](../../../index.md) / [Textmodifier](../../Textmodifier.md) / once
@@ -24,7 +24,7 @@ Register an input event listener that removes itself after the first invocation.
 
 | Type Parameter | Description |
 | ------ | ------ |
-| `K` *extends* \| keyof KeyboardEventMap \| keyof MouseEventMap \| keyof TouchEventMap \| keyof GamepadEventMap | Event name from the [InputEventMap](../../../namespaces/input/type-aliases/InputEventMap.md). |
+| <a id="type-parameter-k"></a> `K` *extends* \| keyof KeyboardEventMap \| keyof MouseEventMap \| keyof TouchEventMap \| keyof GamepadEventMap | Event name from the [InputEventMap](../../../namespaces/input/type-aliases/InputEventMap.md). |
 
 ## Parameters
 

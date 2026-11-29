@@ -6,7 +6,7 @@ description: Options for creating a framebuffer via Textmodifier.createFramebuff
 category: Type Aliases
 api: true
 kind: TypeAlias
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 ---
 
 [textmode.js](../index.md) / TextmodeFramebufferOptions
@@ -25,7 +25,7 @@ Options for creating a framebuffer via [Textmodifier.createFramebuffer](../class
 ### attachments?
 
 ```ts
-optional attachments?: number;
+attachments?: number;
 ```
 
 Number of color attachments *(1-8)*
@@ -41,7 +41,7 @@ Going above 3 is only recommended for advanced use cases involving custom shader
 ### depth?
 
 ```ts
-optional depth?: boolean;
+depth?: boolean;
 ```
 
 Whether to allocate a depth attachment. Defaults to `true`.
@@ -52,7 +52,7 @@ Whether to allocate a depth attachment. Defaults to `true`.
 ### filter?
 
 ```ts
-optional filter?: "nearest" | "linear";
+filter?: "nearest" | "linear";
 ```
 
 Texture sampling mode. Defaults to `'nearest'`.
@@ -63,7 +63,7 @@ Texture sampling mode. Defaults to `'nearest'`.
 ### height?
 
 ```ts
-optional height?: number;
+height?: number;
 ```
 
 Height of the framebuffer in grid cells
@@ -74,7 +74,7 @@ Height of the framebuffer in grid cells
 ### width?
 
 ```ts
-optional width?: number;
+width?: number;
 ```
 
 Width of the framebuffer in grid cells

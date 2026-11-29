@@ -7,7 +7,7 @@ category: Classes
 api: true
 namespace: errors
 kind: Class
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 hasConstructor: true
 ---
 
@@ -30,7 +30,8 @@ Error type that formats optional context data alongside the main message.
 new TextmodeError(
    message, 
    context?, 
-   options?): TextmodeError;
+   options?
+): TextmodeError;
 ```
 
 Create a textmode.js error.
@@ -49,6 +50,4 @@ Create a textmode.js error.
 
 #### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`

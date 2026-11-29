@@ -33,7 +33,6 @@ const MALFORMED_API_SANDBOX_TAIL_PATTERN = /\/>[A-Za-z0-9_-]{20,}"\s*\/>/
 const LOCAL_ASSET_PATTERN = /\b(?:loadFont|loadImage|loadVideo|loadTileset)\(\s*['"](?:\.{1,2}\/|\/)|\bsource\s*:\s*['"](?:\.{1,2}\/|\/)/
 const IMPORT_LINE_PATTERN = /^\s*import(?:\s+type)?\s+.+?\s+from\s+['"]([^'"]+)['"];?\s*$/gm
 const SIDE_EFFECT_IMPORT_PATTERN = /^\s*import\s+['"]([^'"]+)['"];?\s*$/gm
-const UNSAFE_EXPORT_SIDE_EFFECT_PATTERN = /\bt\.save(?:Canvas|Image|GIF|Video|SVG|JSON|TXT)\s*\(|\bt\.exportOverlay\.(?:show|hide|toggle)\s*\(/
 const LIVE_SKETCH_PATTERN = /\bt\.(?:setup|draw|windowResized|layers|background|clear|image|rect|line|ellipse|arc|box|torus|char|print|point|filter|figText|figFont|figTextBounds|loadFigFont|bpm|seed)\b/
 const LEGACY_SKETCH_WRAPPER_START = '/* textmode-api-sandbox:start */'
 const LEGACY_SKETCH_WRAPPER_END = '/* textmode-api-sandbox:end */'
@@ -211,10 +210,6 @@ function prepareRunnableSketch(code, profile) {
 
   if (LOCAL_ASSET_PATTERN.test(code)) {
     return { code, reason: 'local-asset', runnable: false }
-  }
-
-  if (UNSAFE_EXPORT_SIDE_EFFECT_PATTERN.test(code)) {
-    return { code, reason: 'unsafe-export-side-effect', runnable: false }
   }
 
   const importResult = stripKnownEcosystemImports(code)

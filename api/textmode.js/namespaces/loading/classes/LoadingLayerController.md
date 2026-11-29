@@ -7,7 +7,7 @@ category: Classes
 api: true
 namespace: loading
 kind: Class
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 hasConstructor: false
 ---
 
@@ -38,9 +38,7 @@ Dispose of the internal layer.
 
 #### Inherited from
 
-```ts
-InternalLayerController._dispose
-```
+`InternalLayerController._dispose`
 
 ***
 
@@ -64,6 +62,4 @@ Set a custom renderer for the internal layer.
 
 #### Inherited from
 
-```ts
-InternalLayerController.draw
-```
+`InternalLayerController.draw`

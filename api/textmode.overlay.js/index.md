@@ -7,7 +7,7 @@ category: API Reference
 api: true
 kind: Project
 ecosystem: textmode.js
-lastModified: 2026-08-24
+lastModified: 2026-11-28
 ---
 
 # textmode.overlay.js
@@ -30,12 +30,19 @@ The per-instance controller that samples a target and keeps the output aligned.
 | ------ | ------ |
 | [TextmodeOverlayController](interfaces/TextmodeOverlayController.md) | Controls the sampled target and DOM alignment for one textmode.js instance. |
 
+## Target binding
+
+| Interface | Description |
+| ------ | ------ |
+| [TextmodeOverlaySetTargetOptions](interfaces/TextmodeOverlaySetTargetOptions.md) | Options accepted when binding a target. |
+
 ## Target types
 
 The live browser media elements the overlay can sample.
 
 | Type Alias | Description |
 | ------ | ------ |
+| [TextmodeOverlayPointerEvents](type-aliases/TextmodeOverlayPointerEvents.md) | Pointer-event policy for the output canvas. |
 | [TextmodeOverlayTarget](type-aliases/TextmodeOverlayTarget.md) | A live browser media element that can be sampled by the overlay controller. |
 
 ## Workflow

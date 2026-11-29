@@ -7,7 +7,7 @@ category: Type Aliases
 api: true
 kind: TypeAlias
 ecosystem: textmode.js
-lastModified: 2026-08-24
+lastModified: 2026-11-29
 ---
 
 [textmode.filters.js](../index.md) / TextmodeFilterUniformDefinitions
@@ -15,7 +15,7 @@ lastModified: 2026-08-24
 # Type Alias: TextmodeFilterUniformDefinitions
 
 ```ts
-type TextmodeFilterUniformDefinitions = Record<string, readonly [string, TextmodeUniformValue]>;
+type TextmodeFilterUniformDefinitions = Record<string, readonly [paramName: string, defaultValue: TextmodeUniformValue]>;
 ```
 
 Uniform declarations for a custom filter, mapping GLSL names to public parameter names and defaults.
