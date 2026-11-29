@@ -7,7 +7,7 @@ category: Classes
 api: true
 kind: Class
 ecosystem: textmode.js
-lastModified: 2026-08-24
+lastModified: 2026-11-29
 hasConstructor: false
 ---
 
@@ -53,7 +53,8 @@ if (t.filters.has('duotone')) t.filter('duotone');
 register(
    id, 
    shader, 
-uniforms?): Promise<void>;
+   uniforms?
+): Promise<void>;
 ```
 
 Register or replace a custom filter. String sources and URLs compile before the returned promise resolves.
@@ -65,7 +66,7 @@ Caller-provided shaders are owned by the manager and disposed on replacement, un
 | ------ | ------ |
 | `id` | [`FilterName`](../type-aliases/FilterName.md) |
 | `shader` | [`TextmodeFilterShader`](../type-aliases/TextmodeFilterShader.md) |
-| `uniforms` | [`TextmodeFilterUniformDefinitions`](../type-aliases/TextmodeFilterUniformDefinitions.md) |
+| `uniforms?` | [`TextmodeFilterUniformDefinitions`](../type-aliases/TextmodeFilterUniformDefinitions.md) |
 
 #### Returns
 
