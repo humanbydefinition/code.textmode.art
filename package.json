@@ -18,7 +18,7 @@
   "devDependencies": {
     "@codesandbox/sandpack-themes": "^2.0.21",
     "@textmode/docs": "^0.4.3",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "markdown-it-container": "^4.0.0",
     "mermaid": "^11.17.2",
     "sandpack-vue3": "^3.1.12",
