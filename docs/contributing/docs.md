@@ -85,7 +85,6 @@ docs/
 ├── live-coding*.md              # Live coding environments
 ├── examples.md                  # Gallery browser
 ├── contributors.md              # Contributor credits
-├── support.md                   # Support options
 ├── contributing/                # Contributing guides
 └── examples/                    # Reusable included examples
 ```
