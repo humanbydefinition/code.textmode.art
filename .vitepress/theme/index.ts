@@ -11,7 +11,6 @@ import 'vitepress-plugin-codesandbox/style.css'
 
 // Components
 import TextmodeSandbox from './components/TextmodeSandbox.vue'
-import SupportGrid from './components/Support/SupportGrid.vue'
 import TextmodeWhatIs from './components/TextmodeWhatIs.vue'
 import HomeCta from './components/HomeCta/HomeCta.vue'
 import AsideLinks from './components/AsideLinks/AsideLinks.vue'
@@ -75,7 +74,6 @@ const baseTheme: Theme = {
     app.component('TextmodeLiveSandbox', TextmodeLiveSandbox)
     app.component('TextmodeSandbox', TextmodeSandbox)
     app.component('TextmodeApiSandbox', TextmodeApiSandbox)
-    app.component('SupportGrid', SupportGrid)
     app.component('TextmodeWhatIs', TextmodeWhatIs)
     app.component('HomeCta', HomeCta)
     app.component('FeaturedSketches', FeaturedSketches)
