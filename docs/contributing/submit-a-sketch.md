@@ -50,6 +50,7 @@ The best sketches are:
 - **Focused** - Demonstrate one idea clearly
 - **Concise** - Short enough to understand quickly
 - **Well-commented** - Explain the key moves without over-explaining
+- **Playable** - Add inline [code control directives](/docs/live-coding-editor-textmode-art#code-controls) (`// @slider`, `// @toggle`, `// @select`, `// @color`) for key parameters in gallery sketches
 - **Self-contained** - Avoid unnecessary dependencies
 - **Visually interesting** - Show why the technique is worth learning
 
