@@ -42,5 +42,5 @@ Both are browser-native, fast to try, and built for playful iteration. ヽ(⌐�
 
 <GalleryCard :item="editorItem" />
 
-- Best when you want a focused textmode environment with built-in examples, share links, and a stronger editor experience.
+- Best when you want a focused textmode environment with [code-driven UI controls](/docs/live-coding-editor-textmode-art#code-controls), built-in examples, share links, and a stronger editor experience.
 - Detailed guide: [Live coding with editor.textmode.art](/docs/live-coding-editor-textmode-art)

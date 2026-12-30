@@ -8,3 +8,4 @@ node_modules
 skills-lock.json
 .vitepress/data/.generated-editor-sketches.json
 indexnow.log
+.DS_Store
