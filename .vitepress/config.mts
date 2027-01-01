@@ -1,4 +1,5 @@
 /// <reference path="./shims.d.ts" />
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitepress'
 import container from 'markdown-it-container'
 import { renderSandbox } from 'vitepress-plugin-sandpack'
@@ -55,15 +56,15 @@ const themeConfig = {
   },
 
   socialLinks: [
-    { icon: 'github', link: 'https://github.com/humanbydefinition/textmode.js' },
-    { icon: 'discord', link: 'https://discord.gg/sjrw8QXNks' },
+    { icon: 'github', link: 'https://github.com/humanbydefinition/textmode.js', ariaLabel: 'GitHub' },
+    { icon: 'discord', link: 'https://discord.gg/sjrw8QXNks', ariaLabel: 'Discord' },
   ],
 }
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: 'en-US',
-  appearance: 'dark',
+  appearance: 'force-dark',
   lastUpdated: true,
   srcExclude: [
     'docs/examples/**',
@@ -91,12 +92,18 @@ export default defineConfig({
     // Retain the plugin's configuration module; the theme loads its renderer lazily.
     plugins: [{ ...MermaidPlugin(), transform: undefined }],
     resolve: {
-      alias: {
-        'dayjs/plugin/advancedFormat.js': 'dayjs/esm/plugin/advancedFormat',
-        'dayjs/plugin/customParseFormat.js': 'dayjs/esm/plugin/customParseFormat',
-        'dayjs/plugin/isoWeek.js': 'dayjs/esm/plugin/isoWeek',
-        'cytoscape/dist/cytoscape.umd.js': 'cytoscape/dist/cytoscape.esm.js',
-      },
+      alias: [
+        {
+          find: /^.*\/VPNavBarExtra\.vue$/,
+          replacement: fileURLToPath(
+            new URL('./theme/components/NavBarExtra/NavBarExtra.vue', import.meta.url)
+          ),
+        },
+        { find: 'dayjs/plugin/advancedFormat.js', replacement: 'dayjs/esm/plugin/advancedFormat' },
+        { find: 'dayjs/plugin/customParseFormat.js', replacement: 'dayjs/esm/plugin/customParseFormat' },
+        { find: 'dayjs/plugin/isoWeek.js', replacement: 'dayjs/esm/plugin/isoWeek' },
+        { find: 'cytoscape/dist/cytoscape.umd.js', replacement: 'cytoscape/dist/cytoscape.esm.js' },
+      ],
     },
     optimizeDeps: {
       // Mermaid is only reached through a lazily-loaded component, so Vite's
