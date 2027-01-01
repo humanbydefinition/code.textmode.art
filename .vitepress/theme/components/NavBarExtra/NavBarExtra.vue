@@ -10,6 +10,8 @@ interface SocialLinkItem {
   icon: DefaultTheme.SocialLinkIcon
   label: string
   ariaLabel: string
+  accent?: 'sponsors' | 'kofi'
+  group: 'community' | 'support'
 }
 
 const KNOWN_SOCIAL_LABELS: Record<string, string> = {
@@ -39,6 +41,16 @@ const hoverPreview = ref(false)
 const fallbackStyles = ref<Record<string, string>>({})
 const supportsNativePopover = ref(true)
 
+function getLinkMetadata(link: string): { accent?: 'sponsors' | 'kofi'; group: 'community' | 'support' } {
+  if (/github\.com\/sponsors/i.test(link)) {
+    return { accent: 'sponsors', group: 'support' }
+  }
+  if (/ko-fi\.com/i.test(link)) {
+    return { accent: 'kofi', group: 'support' }
+  }
+  return { group: 'community' }
+}
+
 const socialItems = computed<SocialLinkItem[]>(() => {
   const links = theme.value.socialLinks ?? []
   return links.map((item) => {
@@ -48,14 +60,20 @@ const socialItems = computed<SocialLinkItem[]>(() => {
           iconName.charAt(0).toUpperCase() + iconName.slice(1))
       : 'External link'
     const label = item.ariaLabel?.trim() || fallbackLabel
+    const { accent, group } = getLinkMetadata(item.link)
     return {
       link: item.link,
       icon: item.icon,
       label,
-      ariaLabel: `${label} (opens in a new tab)`
+      ariaLabel: `${label} (opens in a new tab)`,
+      accent,
+      group
     }
   })
 })
+
+const communityItems = computed(() => socialItems.value.filter((item) => item.group === 'community'))
+const supportItems = computed(() => socialItems.value.filter((item) => item.group === 'support'))
 
 const hasExtraContent = computed(() => socialItems.value.length > 0)
 
@@ -325,10 +343,52 @@ onUnmounted(() => {
       @toggle="handleToggle"
       @pointerleave="handlePointerLeave"
     >
-      <ul class="nav-extra__list">
-        <li v-for="item in socialItems" :key="item.link" class="nav-extra__item">
+      <ul v-if="communityItems.length" class="nav-extra__list">
+        <li v-for="item in communityItems" :key="item.link" class="nav-extra__item">
           <a
             class="nav-extra__link"
+            :href="item.link"
+            :aria-label="item.ariaLabel"
+            target="_blank"
+            rel="noreferrer noopener"
+            @click="closePopover"
+          >
+            <span
+              class="nav-extra__icon"
+              :data-social-icon="typeof item.icon === 'string' ? item.icon : undefined"
+              aria-hidden="true"
+              v-html="getSocialIconHtml(item.icon)"
+            />
+            <span class="nav-extra__label">{{ item.label }}</span>
+            <svg
+              class="nav-extra__external"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 5h5v5M11 5l-5 5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <hr
+        v-if="communityItems.length && supportItems.length"
+        class="nav-extra__divider"
+        aria-hidden="true"
+      />
+
+      <ul v-if="supportItems.length" class="nav-extra__list">
+        <li v-for="item in supportItems" :key="item.link" class="nav-extra__item">
+          <a
+            class="nav-extra__link"
+            :class="item.accent ? `nav-extra__link--${item.accent}` : undefined"
             :href="item.link"
             :aria-label="item.ariaLabel"
             target="_blank"
@@ -416,7 +476,7 @@ onUnmounted(() => {
   inset: auto;
   margin: 0;
   padding: 6px;
-  min-inline-size: 164px;
+  min-inline-size: 188px;
   max-inline-size: calc(100dvw - 24px);
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
@@ -556,6 +616,40 @@ onUnmounted(() => {
   color: var(--vp-c-brand-1);
   opacity: 1;
   transform: translate(1px, -1px);
+}
+
+.nav-extra__divider {
+  margin: 6px 4px;
+  border: 0;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.nav-extra__link--sponsors:hover {
+  background-color: color-mix(in srgb, #db61a2 12%, transparent);
+  color: #db61a2;
+}
+
+.nav-extra__link--sponsors:hover .nav-extra__icon,
+.nav-extra__link--sponsors:hover .nav-extra__external {
+  color: #db61a2;
+}
+
+.nav-extra__link--sponsors:focus-visible {
+  outline-color: #db61a2;
+}
+
+.nav-extra__link--kofi:hover {
+  background-color: color-mix(in srgb, #ff5e5b 12%, transparent);
+  color: #ff5e5b;
+}
+
+.nav-extra__link--kofi:hover .nav-extra__icon,
+.nav-extra__link--kofi:hover .nav-extra__external {
+  color: #ff5e5b;
+}
+
+.nav-extra__link--kofi:focus-visible {
+  outline-color: #ff5e5b;
 }
 
 @media (forced-colors: active) {

@@ -164,14 +164,68 @@ body::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.VPNavBar .VPNavBarSocialLinks .VPSocialLink {
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink,
+.VPNavScreenSocialLinks .VPSocialLink {
   border-radius: 8px;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.VPNavBar .VPNavBarSocialLinks .VPSocialLink:hover {
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink:hover,
+.VPNavScreenSocialLinks .VPSocialLink:hover {
   color: var(--vp-c-text-1);
   background-color: var(--vp-c-default-soft);
+}
+
+/* Match SiteFooter divider and accent colors for GitHub Sponsors and Ko-fi */
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors'],
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors'] {
+  position: relative;
+  margin-inline-start: 11px;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors']::before,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -6px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background-color: var(--vp-c-divider);
+  pointer-events: none;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors'] svg,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors'] svg,
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='ko-fi.com'] svg,
+.VPNavScreenSocialLinks .VPSocialLink[href*='ko-fi.com'] svg {
+  width: 18px;
+  height: 18px;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors']:hover,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors']:hover {
+  color: #db61a2;
+  background-color: color-mix(in srgb, #db61a2 12%, transparent);
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors']:focus-visible,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors']:focus-visible {
+  outline: 2px solid #db61a2;
+  outline-offset: 2px;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='ko-fi.com']:hover,
+.VPNavScreenSocialLinks .VPSocialLink[href*='ko-fi.com']:hover {
+  color: #ff5e5b;
+  background-color: color-mix(in srgb, #ff5e5b 12%, transparent);
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='ko-fi.com']:focus-visible,
+.VPNavScreenSocialLinks .VPSocialLink[href*='ko-fi.com']:focus-visible {
+  outline: 2px solid #ff5e5b;
+  outline-offset: 2px;
 }
 
 @media (min-width: 768px) {
@@ -196,7 +250,7 @@ body::-webkit-scrollbar-thumb:hover {
     display: inline-flex;
   }
 
-  @container vp-navbar-content (min-width: 712px) {
+  @container vp-navbar-content (min-width: 800px) {
     .VPNavBar .content .VPNavBarSocialLinks {
       display: flex;
       align-items: center;
@@ -229,7 +283,7 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 @supports not (container-type: inline-size) {
-  @media (min-width: 1024px) {
+  @media (min-width: 1120px) {
     .VPNavBar .content .VPNavBarSocialLinks {
       display: flex;
       align-items: center;
