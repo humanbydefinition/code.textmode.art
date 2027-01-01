@@ -128,10 +128,171 @@ body::-webkit-scrollbar-thumb:hover {
   display: none !important;
 }
 
-/* Force Dark Mode: Hide theme toggle */
-.VPNavBarAppearance,
-.VPSwitchAppearance {
-  display: none !important;
+/*
+ * Header navigation & responsive overflow
+ * Use container-aware sizing on .VPNavBar .content so inline social links
+ * remain visible whenever there is room (accounting for sidebar presence)
+ * instead of collapsing prematurely at 1280px.
+ */
+.VPNavBar .VPNavBarTitle .title:focus-visible,
+.VPNavBar .VPNavBarMenuLink:focus-visible,
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink:focus-visible,
+.VPNavBar .VPNavBarHamburger:focus-visible,
+.VPNavBar .DocSearch-Button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.VPNavBar .VPNavBarMenuLink {
+  position: relative;
+}
+
+.VPNavBar .VPNavBarMenuLink.active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: var(--vp-c-brand-1);
+}
+
+@media (forced-colors: active) {
+  .VPNavBar .VPNavBarMenuLink.active::after {
+    background-color: Highlight;
+  }
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink,
+.VPNavScreenSocialLinks .VPSocialLink {
+  border-radius: 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink:hover,
+.VPNavScreenSocialLinks .VPSocialLink:hover {
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-default-soft);
+}
+
+/* Match SiteFooter divider and accent colors for GitHub Sponsors and Ko-fi */
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors'],
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors'] {
+  position: relative;
+  margin-inline-start: 11px;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors']::before,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -6px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background-color: var(--vp-c-divider);
+  pointer-events: none;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors'] svg,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors'] svg,
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='ko-fi.com'] svg,
+.VPNavScreenSocialLinks .VPSocialLink[href*='ko-fi.com'] svg {
+  width: 18px;
+  height: 18px;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors']:hover,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors']:hover {
+  color: #db61a2;
+  background-color: color-mix(in srgb, #db61a2 12%, transparent);
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='github.com/sponsors']:focus-visible,
+.VPNavScreenSocialLinks .VPSocialLink[href*='github.com/sponsors']:focus-visible {
+  outline: 2px solid #db61a2;
+  outline-offset: 2px;
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='ko-fi.com']:hover,
+.VPNavScreenSocialLinks .VPSocialLink[href*='ko-fi.com']:hover {
+  color: #ff5e5b;
+  background-color: color-mix(in srgb, #ff5e5b 12%, transparent);
+}
+
+.VPNavBar .VPNavBarSocialLinks .VPSocialLink[href*='ko-fi.com']:focus-visible,
+.VPNavScreenSocialLinks .VPSocialLink[href*='ko-fi.com']:focus-visible {
+  outline: 2px solid #ff5e5b;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .VPNavBar .DocSearch-Button {
+    border-color: var(--vp-c-divider);
+  }
+
+  .VPNavBar .DocSearch-Button:hover {
+    border-color: var(--vp-c-brand-1);
+  }
+
+  .VPNavBar .content {
+    container: vp-navbar-content / inline-size;
+    min-width: 0;
+  }
+
+  .VPNavBar .content .VPNavBarSocialLinks {
+    display: none;
+  }
+
+  .VPNavBar .content .VPNavBarExtra {
+    display: inline-flex;
+  }
+
+  @container vp-navbar-content (min-width: 800px) {
+    .VPNavBar .content .VPNavBarSocialLinks {
+      display: flex;
+      align-items: center;
+    }
+
+    .VPNavBar .content .VPNavBarExtra {
+      display: none;
+    }
+  }
+
+  @container vp-navbar-content (max-width: 640px) {
+    .VPNavBar .content .VPNavBarSearch {
+      padding-left: 16px;
+    }
+
+    .VPNavBar .content .VPNavBarMenuLink {
+      padding: 0 8px;
+    }
+
+    .VPNavBar .content .VPNavBarMenuLink.active::after {
+      inset-inline: 8px;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 840px) {
+  .VPNavBar .wrapper {
+    padding: 0 24px;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (min-width: 1120px) {
+    .VPNavBar .content .VPNavBarSocialLinks {
+      display: flex;
+      align-items: center;
+    }
+
+    .VPNavBar .content .VPNavBarExtra {
+      display: none;
+    }
+  }
 }
 
 /* Enhanced hero section styles - only apply to home page */
